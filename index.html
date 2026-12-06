@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1st Monthsary, My Potatoo! 🥔</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Mas malalaki at iba't ibang size na floating hearts + interactive click -->
+    <div class="floating-hearts" id="floatingHearts">
+        <span class="heart-xl" style="left: 6%; animation-delay: 0s;">❤️</span>
+        <span class="heart-lg" style="left: 18%; animation-delay: 1.2s;">💗</span>
+        <span class="heart-xxl" style="left: 34%; animation-delay: 2.1s;">💕</span>
+        <span class="heart-lg" style="left: 52%; animation-delay: 0.7s;">💖</span>
+        <span class="heart-xl" style="left: 68%; animation-delay: 2.8s;">💘</span>
+        <span class="heart-xxl" style="left: 83%; animation-delay: 1.6s;">💓</span>
+        <span class="heart-lg" style="left: 93%; animation-delay: 3.4s;">❤️</span>
+    </div>
+
+    <audio id="clickSound" src="click.mp3"></audio>
+
+    <div class="container">
+        <div class="badge">✨ HAPPY 1ST MONTHSARY ✨</div>
+        <h1>Hey, My Potatoo! 🥔</h1>
+        <p class="subtitle">Wag mo 'to i-tap, mahahack ang puso mo</p>
+
+        <div class="gift" onclick="openGift()" title="Tap to open your 1st monthsary gift!">
+            🎁
+        </div>
+
+        <h2 id="message">Tap the gift! 🥔</h2>
+        <p id="surprise"></p>
+
+        <!-- Nakatago muna ang song player at button bago buksan ang gift -->
+        <div id="musicPlayerBox" class="music-player hidden">
+            <iframe
+                id="spotifyPlayer"
+                style="border-radius:12px"
+                src="https://open.spotify.com/embed/track/5mtTAScDytxMMqZj14NmlN?utm_source=generator"
+                width="100%"
+                height="152"
+                frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+            </iframe>
+
+            <button id="playButton" onclick="playSong()">
+                🎧 Play Our Song ❤️
+            </button>
+        </div>
+
+        <!-- Sa loob: 1st monthsary letter + 6 favorite pics niya + 1 paper favorite pic together -->
+        <div id="monthsarySection" class="monthsary-section hidden">
+            <div class="letter-card">
+                <h3>Happy 1st Monthsary, Bebi! 💌</h3>
+                <p id="monthsaryLetter">Happy first monthary to us, bebi!! 
+
+Honestly, hindi ko talaga inaasahan na aabot tayo sa ganito, especially since alam naman natin na hindi naging madali ang November for us. We had our own misunderstandings and arguments, and there were moments when I thought na baka hindi na talaga tayo umabot dito. But I'm glad that despite everything, we chose to stay and work things out together.
+
+Thank you for all the laughs, stories, little moments, and for making my life and my days a little brighter. I appreciate every moment I get to spend with you, whether it's through our random conversations, jokes, or even our simplest interactions.
+
+I know this is just the beginning, and I still want to spend more time with you, create more memories, and share more stories together. I hope we continue to understand each other, grow together, and choose each other even on the difficult days.
+
+I'm genuinely happy to have you in my life. I'm looking forward to spending more months with you, making more beautiful memories, and sharing many more happy moments together.
+
+I love you so much, potato. Happy first monthsary to us! ❤️</p>
+            </div>
+
+            <div class="gallery-block">
+                <h3>My Favorite Pictures of You 🌸</h3>
+                <div class="photo-grid">
+                    <figure class="polaroid" onclick="viewPhoto(this)">
+                        <img src="her1.jpg" alt="Favorite 1" onerror="handleImgError(this)">
+                        <figcaption>shet shet</figcaption>
+                    </figure>
+
+                    <figure class="polaroid" onclick="viewPhoto(this)">
+                        <img src="her2.jpg" alt="Favorite 2" onerror="handleImgError(this)">
+                        <figcaption>woww cute</figcaption>
+                    </figure>
+
+                    <figure class="polaroid" onclick="viewPhoto(this)">
+                        <img src="her3.jpg" alt="Favorite 3" onerror="handleImgError(this)">
+                        <figcaption>peborit</figcaption>
+                    </figure>
+
+                    <figure class="polaroid" onclick="viewPhoto(this)">
+                        <img src="her4.jpg" alt="Favorite 4" onerror="handleImgError(this)">
+                        <figcaption>hauahahaha</figcaption>
+                    </figure>
+
+                    <figure class="polaroid" onclick="viewPhoto(this)">
+                        <img src="her5.jpg" alt="Favorite 5" onerror="handleImgError(this)">
+                        <figcaption>sheeshh</figcaption>
+                    </figure>
+
+                    <figure class="polaroid" onclick="viewPhoto(this)">
+                        <img src="her6.jpg" alt="Favorite 6" onerror="handleImgError(this)">
+                        <figcaption>labas dila</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- Isang paper na isang photo na pinaka-favorite picture together -->
+            <div class="together-section">
+                <h3>Our Most Favorite Photo Together 💑</h3>
+                <figure class="paper-memory" onclick="viewPhoto(this)">
+                    <img src="togetherpic.jpg" alt="Favorite photo together" onerror="handleImgError(this)">
+                    <figcaption>Our favorite moment together 🥔❤️</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-size photo preview modal -->
+    <div id="photoModal" class="modal hidden" onclick="closePhoto()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closePhoto()">✕</span>
+            <img id="modalImg" src="" alt="Preview">
+            <p id="modalCaption"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
